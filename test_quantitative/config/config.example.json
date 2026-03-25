@@ -1,0 +1,64 @@
+{
+  "poll_interval_sec": 300,
+  "max_events_per_source": 50,
+  "alert_score_threshold": 65,
+  "http": {
+    "timeout_sec": 12,
+    "retries": 3,
+    "backoff_sec": 1.2,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "headers": {
+      "Accept-Language": "en-US,en;q=0.9"
+    }
+  },
+  "sources": [
+    {
+      "name": "Reuters World News",
+      "url": "https://feeds.reuters.com/reuters/worldNews",
+      "weight": 1.0
+    },
+    {
+      "name": "CNBC Top News",
+      "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "weight": 0.9
+    },
+    {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/rss/home",
+      "weight": 1.0
+    }
+  ],
+  "asset_keywords": {
+    "equity_index": ["s&p", "nasdaq", "dow", "stock market", "equity"],
+    "rates": ["fed", "ecb", "boj", "interest rate", "yield", "inflation", "cpi", "ppi"],
+    "fx": ["usd", "dollar", "yen", "euro", "yuan", "forex", "fx"],
+    "energy": ["oil", "crude", "natural gas", "opec", "lng"],
+    "metals": ["gold", "silver", "copper", "iron ore"],
+    "agri": ["wheat", "corn", "soybean", "sugar", "coffee"]
+  },
+  "impact_keywords": {
+    "rate hike": 25,
+    "rate cut": 25,
+    "inflation": 20,
+    "tariff": 20,
+    "sanction": 22,
+    "war": 28,
+    "ceasefire": 18,
+    "default": 26,
+    "bankruptcy": 20,
+    "guidance": 12,
+    "earnings": 10,
+    "opec": 20,
+    "earthquake": 20,
+    "hurricane": 18,
+    "election": 14,
+    "stimulus": 18,
+    "export ban": 24,
+    "shutdown": 20
+  },
+  "webhook": {
+    "enabled": false,
+    "url": "",
+    "timeout_sec": 5
+  }
+}
